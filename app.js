@@ -46,9 +46,9 @@ function dayLog(k=selectedDay){return state.logs[k]||{checks:{},hours:{},energy:
 function setLog(patch){state.logs[selectedDay]={...dayLog(),...patch};save()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function totals(log){let done=0,hours=0,spaces=0;state.areas.forEach(a=>{let c=log.checks?.[a.id]||[];done+=c.length;hours+=Number(log.hours?.[a.id]||0);if(c.length||Number(log.hours?.[a.id]||0))spaces++});return{done,hours,spaces}}
-function render(){renderToday();renderTimeBlocks();renderVision();renderWeek();renderGoals();renderSettings();document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});}
+function render(){renderTimeBlocks();renderToday();renderVision();renderWeek();renderGoals();renderSettings();document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});}
 function renderTimeBlocks(){
- const blocks=state.timeBlocks||[];
+ const blocks=Array.isArray(state.timeBlocks)?state.timeBlocks:clone(defaults.timeBlocks);
  const el=document.getElementById("timeBlockCards");
  if(el)el.innerHTML=blocks.map(b=>`<article class="goal"><b>${esc(b.name)}</b><small style="display:block;margin:3px 0 5px">${esc(b.window)} · ${esc(b.frequency)}</small><small>${esc(b.detail)}</small></article>`).join("");
  const edit=document.getElementById("editTimeBlocks");
