@@ -34,6 +34,7 @@
 <main>
 <section class="view active" id="view-today">
  <div class="section-head"><div><h3>Today's field notes</h3><p>Check off what happened. Add context. Adjust the plan.</p></div><button class="btn soft" id="clearDayBtn">New day / reset check-in</button></div>
+ <div class="panel" style="margin-bottom:14px"><h4>Your daily time blocks</h4><p>Plan around the windows that actually exist. Edit these in Customize as your routine changes.</p><div id="timeBlockCards" class="areas"></div></div>
  <div class="areas" id="areaCards"></div>
  <div class="log-layout" style="margin-top:14px">
   <div class="panel"><h4>How did today feel?</h4><p>Energy helps the planner recommend a realistic next step.</p><div class="energy" id="energyChoices"><button data-energy="Low">Low</button><button data-energy="Moderate" class="active">Moderate</button><button data-energy="High">High</button></div><label class="eyebrow" for="dayNotes" style="display:block;margin-top:16px">Context, interruptions, wins, ideas</label><textarea class="field field-wide" id="dayNotes" rows="3" placeholder="What shaped your day? What took longer than expected?"></textarea><label class="eyebrow" for="tomorrowHours" style="display:block">Focused time available tomorrow</label><select id="tomorrowHours" class="field"><option value="1">About 1 hour</option><option value="2">About 2 hours</option><option value="3" selected>About 3 hours</option><option value="4">About 4 hours</option><option value="5">5+ hours</option></select><button class="btn primary" id="recalcBtn" style="margin-top:15px">Recalculate tomorrow ↗</button></div>
@@ -63,10 +64,16 @@
 </section>
 <section class="view" id="view-projects">
  <div class="section-head"><div><h3>Goals & projects</h3><p>Connect today's actions to the bigger outcomes.</p></div><button class="btn primary" id="addGoalBtn">+ Add goal</button></div>
+ <div class="panel" style="margin-bottom:14px">
+  <div class="section-head" style="margin:0 0 10px"><div><h3 style="font-size:22px">W&W February 2027 launch tracker</h3><p>Four workstreams, editable milestones, and visible progress.</p></div><button class="btn" id="addMilestoneBtn">+ Milestone</button></div>
+  <div id="launchTracker"></div>
+ </div>
+ <div class="section-head"><div><h3>Long-range goals</h3><p>Keep the destination visible beyond launch week.</p></div></div>
  <div id="goalsList" class="areas"></div>
 </section>
 <section class="view" id="view-settings">
  <div class="section-head"><div><h3>Make it yours</h3><p>Update categories, activities, goals, and your data whenever life changes.</p></div></div>
+ <div class="panel" style="margin-bottom:14px"><h4>Shape your time blocks</h4><p>These are starting assumptions, not obligations. Set the windows and frequency that fit your household.</p><div id="editTimeBlocks"></div></div>
  <div class="panel"><h4>Edit your four spaces</h4><p>Rename spaces or add, edit, and remove the activities that appear in daily check-ins.</p><div id="editAreas"></div></div>
  <div class="panel" style="margin-top:14px"><h4>Data & portability</h4><p>Your information is stored locally in this browser. Export a JSON backup before changing devices or clearing browser data.</p><button class="btn primary" id="exportBtn2">Export my data</button> <label class="btn" for="importFile">Import backup</label><input id="importFile" type="file" accept=".json,application/json" hidden><button class="btn danger" id="eraseBtn">Erase all local data</button></div>
  <div class="panel" style="margin-top:14px"><h4>How to evolve the app</h4><p><b>No coding needed:</b> use this Customize area to change your labels and activities. For layout or feature changes, edit <code>index.html</code> in the source folder and redeploy it to your free hosting site. The included guide walks through this.</p></div>

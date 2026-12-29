@@ -5,9 +5,11 @@ A free, installable personal dashboard (PWA) with local-only storage.
 ## Included in this prototype
 - Four editable spaces: Wolfe & Woman, Content & Visibility, Personal Life, Professional Development.
 - Daily check-ins, time logs, energy, context notes, and next-day recommendations.
+- Editable time blocks (Morning, Nap time, Evening, Flex time) with task suggestions assigned to a realistic part of the day.
 - Weekly review based on saved daily logs.
 - Vision & Alignment section with editable personal vision-board image.
 - Editable goals and activities.
+- Wolfe & Woman February 2027 launch tracker with four workstreams, editable milestones, priorities, target dates, and completion status.
 - JSON export/import backup.
 - Offline shell after first load and install-to-home-screen support.
 
@@ -28,7 +30,7 @@ Use Safari (not an in-app browser) and the published HTTPS URL:
 
 ## How to change it later
 ### No-code changes inside the app
-Use **Customize** to rename each space and edit its activity list. Use **Goals & projects** to add, edit, or remove goals. Upload a replacement vision-board image in **Vision & alignment**.
+Use **Customize** to rename each space, edit its activity list, and adjust the time-block names, windows, frequency, and purpose. Use **Goals & projects** to add, edit, or remove goals and manage the W&W launch milestones. Each milestone can have a workstream, priority, optional target date, and completion status. Upload a replacement vision-board image in **Vision & alignment**.
 
 ### Back up your information
 Use **Export backup** regularly. This downloads a JSON file containing your settings, logs, goals, and vision-board image. Keep it somewhere safe. Use **Import backup** to restore it.
@@ -40,4 +42,4 @@ Edit `index.html` for layout and visual styling, `app.js` for behavior and plann
 This version stores data in the browser's local storage on the device where it is used. It does not sync between devices and has no account/login or cloud database. Clearing browser data can remove logs, so export backups. Avoid storing sensitive information in the notes.
 
 ## Current planning logic
-Daily recommendations prioritize unfinished starter activities in spaces with no logged activity, adjust for low/high energy, and flag when logged time exceeds the next day's available focused time. Weekly suggestions highlight less-active spaces and prompt a vision-aligned action. These are intentionally transparent starter rules, not AI predictions. We can tune them as your workflow evolves.
+Daily recommendations prioritize unfinished starter activities in spaces with no logged activity, adjust for low/high energy, assign suggested work to a time block (W&W to Nap time, content to Morning, personal logistics to Flex time, and education to Evening), and flag when logged time exceeds the next day's available focused time. Time-block assignments are starting suggestions; edit the blocks in Customize as your real routine becomes clearer. Weekly suggestions highlight less-active spaces and prompt a vision-aligned action. These are intentionally transparent starter rules, not AI predictions. We can tune them as your workflow evolves.
