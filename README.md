@@ -45,10 +45,10 @@ This version stores data in the browser's local storage on the device where it i
 Daily recommendations prioritize unfinished starter activities in spaces with no logged activity, adjust for low/high energy, assign suggested work to a time block (W&W to Nap time, content to Morning, personal logistics to Flex time, and education to Evening), and flag when logged time exceeds the next day's available focused time. Time-block assignments are starting suggestions; edit the blocks in Customize as your real routine becomes clearer. Weekly suggestions highlight less-active spaces and prompt a vision-aligned action. These are intentionally transparent starter rules, not AI predictions. We can tune them as your workflow evolves.
 
 
-## Version 5 — Daily Briefing
+## Version 6 — Daily Briefing repair
 - Adds a Daily Briefing at the top of the Today screen, preserving the existing high-priority planning experience.
 - Separates the day's focus into Must move, Should move, and Could move.
 - Uses open W&W milestones and their existing priority/target-date settings first, then supplements with the saved adaptive plan and lightweight default prompts.
 - Shows suggested time blocks beside each focus item.
 - Keeps the existing local-storage key and data structure so existing V4 data remains available on the same browser.
-- Updates the service-worker cache to V5.
+- Updates the service-worker cache to V6 and cache-busts the app script so the browser requests the matching JavaScript instead of reusing an older cached copy.
