@@ -46,7 +46,51 @@ function dayLog(k=selectedDay){return state.logs[k]||{checks:{},hours:{},energy:
 function setLog(patch){state.logs[selectedDay]={...dayLog(),...patch};save()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function totals(log){let done=0,hours=0,spaces=0;state.areas.forEach(a=>{let c=log.checks?.[a.id]||[];done+=c.length;hours+=Number(log.hours?.[a.id]||0);if(c.length||Number(log.hours?.[a.id]||0))spaces++});return{done,hours,spaces}}
-function render(){renderTimeBlocks();renderToday();renderVision();renderWeek();renderGoals();renderSettings();document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});}
+function render(){renderBriefing();renderTimeBlocks();renderToday();renderVision();renderWeek();renderGoals();renderSettings();document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});}
+
+function renderBriefing(){
+ const host=document.getElementById("briefingItems");
+ if(!host)return;
+ const open=(state.milestones||[]).filter(m=>!m.done);
+ const rank={High:0,Medium:1,Low:2};
+ const today=todayKey();
+ const sorted=open.slice().sort((a,b)=>{
+  const ad=a.due||"9999-12-31",bd=b.due||"9999-12-31";
+  const aOver=ad<today?0:1,bOver=bd<today?0:1;
+  return (rank[a.priority]??3)-(rank[b.priority]??3) || aOver-bOver || ad.localeCompare(bd);
+ });
+ const items=[];
+ const first=sorted[0];
+ if(first){
+  const due=first.due?(first.due<today?"Overdue":first.due===today?"Due today":"Due "+new Date(first.due+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})):"";
+  items.push({tier:"Must move",task:first.title,area:"W&W · "+first.section,block:blockFor("business"),reason:first.priority+" priority"+(due?" · "+due:"")});
+ }
+ const second=sorted.find(m=>m.id!==first?.id);
+ if(second)items.push({tier:"Should move",task:second.title,area:"W&W · "+second.section,block:blockFor("business"),reason:second.priority+" priority"+(second.due?" · Target "+second.due:"")});
+ const saved=(state.plan||[]).filter(p=>p.task && !items.some(x=>x.task===p.task));
+ if(items.length<3 && saved.length){
+  const p=saved[0];
+  const block=p.block?{name:p.block,window:p.window||"As available"}:blockFor("content");
+  items.push({tier:items.length===0?"Must move":"Could move",task:p.task,area:p.area,block,reason:p.reason||"From your adaptive plan"});
+ }
+ const defaultsFor=[
+  {tier:"Should move",task:"Create or draft one useful piece of content",area:"Content & Visibility",block:blockFor("content"),reason:"Keep the discovery-to-community pathway moving"},
+  {tier:"Could move",task:"Make space for one personal or family priority",area:"Personal Life",block:blockFor("personal"),reason:"A meaningful day includes more than work"}
+ ];
+ for(const candidate of defaultsFor){
+  if(items.length>=3)break;
+  if(!items.some(x=>x.area===candidate.area))items.push(candidate);
+ }
+ const final=items.slice(0,3);
+ host.innerHTML=final.map(x=>`<article class="briefing-item"><span class="tier">${esc(x.tier)}</span><b>${esc(x.task)}</b><small>${esc(x.area)}${x.block?" · "+esc(x.block.name)+" ("+esc(x.block.window||"")+")":""}</small><small>${esc(x.reason)}</small></article>`).join("");
+ const message=document.getElementById("briefingMessage");
+ if(message)message.textContent=final.length?"Three levels of focus: move one important thing, make progress where you can, and leave room for real life.":"No urgent priorities are waiting. Choose one meaningful next step—or enjoy the breathing room.";
+ const postpone=document.getElementById("briefingPostpone");
+ if(postpone)postpone.textContent=sorted.some(m=>m.priority==="Low")?"Lower-priority milestones can stay parked until the important work is moving.":"You don't need to turn every open task into today's responsibility.";
+ const count=document.getElementById("briefingCount");
+ if(count)count.textContent=final.length+" focus "+(final.length===1?"item":"items");
+}
+
 function renderTimeBlocks(){
  const blocks=Array.isArray(state.timeBlocks)?state.timeBlocks:clone(defaults.timeBlocks);
  const el=document.getElementById("timeBlockCards");
